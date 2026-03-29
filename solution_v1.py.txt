@@ -100,3 +100,8 @@ elif sys.argv[1] == "summary":
     print(ozet())
 else:
     print("Bilinmeyen komut: " + sys.argv[1])
+elif sys.argv[1] == "delete":
+    if len(sys.argv) < 3:
+        print("Hata: Silinecek aciklamayi girin! (Orn: delete Kira)")
+    else:
+        print(kayit_sil(sys.argv[2]))
