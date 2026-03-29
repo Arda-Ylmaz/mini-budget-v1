@@ -1,0 +1,70 @@
+"""
+PROJECT: mini-budget V1
+TASKS:
+1. 'list' komutu eklendi: budget.dat dosyasindaki tum kayitlar while dongusu ile okunuyor.
+2. 'summary' komutu eklendi: Dosyadaki toplam islem sayisini gosteriyor.
+3. Hata mesajlari Turkcelestirildi ve netlestirildi.
+"""
+import sys
+import os
+
+def baslat():
+    if os.path.exists(".minibudget"):
+        return "Sistem zaten hazir."
+    os.mkdir(".minibudget")
+    f = open(".minibudget/budget.dat", "w")
+    f.close()
+    return "Butce takip sistemi baslatildi."
+
+def ekle(aciklama, miktar, kategori):
+    if not os.path.exists(".minibudget"):
+        return "Hata: Once 'init' yapmalisiniz."
+    f = open(".minibudget/budget.dat", "a")
+    f.write(aciklama + "|" + miktar + "|" + kategori + "\n")
+    f.close()
+    return "Kayit eklendi: " + aciklama
+
+def listele():
+    """V1 YENILIGI: Dongu kullanarak dosyadaki her seyi okur."""
+    if not os.path.exists(".minibudget/budget.dat"):
+        return "Henuz hic kayit yok."
+    
+    print("--- TUM ISLEMLER ---")
+    f = open(".minibudget/budget.dat", "r")
+    satir = f.readline()
+    while satir:
+        print("- " + satir.strip())
+        satir = f.readline()
+    f.close()
+    return "--- Liste Sonu ---"
+
+def ozet():
+    """V1 YENILIGI: Basit bir hesaplama yapar."""
+    if not os.path.exists(".minibudget/budget.dat"):
+        return "Hesaplanacak veri yok."
+    
+    f = open(".minibudget/budget.dat", "r")
+    sayac = 0
+    satir = f.readline()
+    while satir:
+        sayac = sayac + 1
+        satir = f.readline()
+    f.close()
+    return "Sistemde toplam " + str(sayac) + " adet islem kayitli."
+
+# --- ANA PROGRAM ---
+if len(sys.argv) < 2:
+    print("Kullanim: python solution_v1.py <init/add/list/summary>")
+elif sys.argv[1] == "init":
+    print(baslat())
+elif sys.argv[1] == "add":
+    if len(sys.argv) < 5:
+        print("Hata: Eksik bilgi girdiniz! (aciklama miktar kategori)")
+    else:
+        print(ekle(sys.argv[2], sys.argv[3], sys.argv[4]))
+elif sys.argv[1] == "list":
+    print(listele())
+elif sys.argv[1] == "summary":
+    print(ozet())
+else:
+    print("Bilinmeyen komut: " + sys.argv[1])
