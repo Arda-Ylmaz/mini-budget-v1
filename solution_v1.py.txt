@@ -39,6 +39,38 @@ def listele():
     return "--- Liste Sonu ---"
 
 def ozet():
+    def kayit_sil(silinecek_isim):
+    """BONUS GOREVI: Yapay zeka yardimiyla yazilmistir. 
+    Dosyadaki belirli bir harcamayi siler."""
+    if not os.path.exists(".minibudget/budget.dat"):
+        return "Silinecek dosya bulunamadi."
+
+    f = open(".minibudget/budget.dat", "r")
+    satirlar = f.readlines() # Tum satirlari oku
+    f.close()
+
+    yeni_icerik = ""
+    silindi_mi = False
+
+    # Dongu ile her satira bakiyoruz (V1 kurali)
+    # Listeleri henuz tam bilmedigimiz icin basit string ekleme yapiyoruz
+    i = 0
+    while i < len(satirlar):
+        if silinecek_isim not in satirlar[i]:
+            yeni_icerik = yeni_icerik + satirlar[i]
+        else:
+            silindi_mi = True
+        i = i + 1
+
+    # Dosyayi yeni icerikle tekrar yaziyoruz
+    f = open(".minibudget/budget.dat", "w")
+    f.write(yeni_icerik)
+    f.close()
+
+    if silindi_mi:
+        return silinecek_isim + " basariyla silindi."
+    else:
+        return "Aranan kayit bulunamadi."
     """V1 YENILIGI: Basit bir hesaplama yapar."""
     if not os.path.exists(".minibudget/budget.dat"):
         return "Hesaplanacak veri yok."
